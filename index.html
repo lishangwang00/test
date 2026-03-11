@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六爻排盘 · 专业版</title>
+    <!-- Tailwind 编译后的 CSS -->
+    <link href="./dist/output.css" rel="stylesheet">
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-[#f5efe9] font-['Microsoft_YaHei','思源宋体','宋体',serif] m-0 p-5 text-[#3e3a36]">
+<div class="max-w-[1100px] mx-auto">
+    <!-- 标题卡片 -->
+    <div class="bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.05)] p-7 mb-7 border border-[#e8ddd2]">
+        <h1 class="text-4xl text-[#5a3e2b] flex items-center gap-2.5 font-normal m-0 mb-2">
+            <i class="fas fa-yin-yang text-[#b34b4b] text-4xl"></i>
+            六爻排盘 · 专业版
+        </h1>
+        <p class="text-[#7a5a44] mt-1 mb-0">输入六位数字（6789）及八字（可选），获取完整的卦爻信息。</p>
+    </div>
+
+    <!-- 输入卡片 -->
+    <div class="bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.05)] p-7 mb-7 border border-[#e8ddd2]">
+        <form id="paipanForm" onsubmit="return false;">
+            <!-- 六位数字 -->
+            <div class="mb-8">
+                <h3 class="text-xl text-[#7a5a44] mb-4 font-medium flex items-center gap-2">起卦数字</h3>
+                <div class="flex items-center gap-4 flex-wrap">
+                    <input type="text" id="ininum" placeholder="例如 678678" maxlength="6" 
+                           pattern="[6789]{6}" required title="请输入6位数字，只能包含6、7、8、9"
+                           class="w-[180px] px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    <span class="text-xs text-[#a28e7a]">只能包含 6、7、8、9，共6位</span>
+                </div>
+            </div>
+
+            <!-- 天干、地支数据列表 -->
+            <datalist id="stem-list">
+                <option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option>
+                <option value="丁">丁</option><option value="戊">戊</option><option value="己">己</option>
+                <option value="庚">庚</option><option value="辛">辛</option><option value="壬">壬</option>
+                <option value="癸">癸</option>
+            </datalist>
+            <datalist id="branch-list">
+                <option value="子">子</option><option value="丑">丑</option><option value="寅">寅</option>
+                <option value="卯">卯</option><option value="辰">辰</option><option value="巳">巳</option>
+                <option value="午">午</option><option value="未">未</option><option value="申">申</option>
+                <option value="酉">酉</option><option value="戌">戌</option><option value="亥">亥</option>
+            </datalist>
+
+            <!-- 四柱八字（全部可选） -->
+            <div class="bg-[#faf8f5] border-l-4 border-[#b34b4b] rounded-xl p-5 mb-6">
+                <h3 class="text-xl text-[#7a5a44] mb-4 font-medium flex items-center gap-2"><i class="fas fa-calendar"></i> 年柱</h3>
+                <div class="flex flex-wrap gap-6 items-end">
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">年干</label>
+                        <input type="text" id="year_stem" list="stem-list" placeholder="甲"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">年支</label>
+                        <input type="text" id="year_brch" list="branch-list" placeholder="子"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#faf8f5] border-l-4 border-[#b34b4b] rounded-xl p-5 mb-6">
+                <h3 class="text-xl text-[#7a5a44] mb-4 font-medium flex items-center gap-2"><i class="fas fa-calendar-days"></i> 月柱</h3>
+                <div class="flex flex-wrap gap-6 items-end">
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">月干</label>
+                        <input type="text" id="month_stem" list="stem-list" placeholder="丙"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">月支</label>
+                        <input type="text" id="month_brch" list="branch-list" placeholder="寅"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#faf8f5] border-l-4 border-[#b34b4b] rounded-xl p-5 mb-6">
+                <h3 class="text-xl text-[#7a5a44] mb-4 font-medium flex items-center gap-2"><i class="fas fa-calendar-day"></i> 日柱</h3>
+                <div class="flex flex-wrap gap-6 items-end">
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">日干</label>
+                        <input type="text" id="day_stem" list="stem-list" placeholder="戊"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">日支</label>
+                        <input type="text" id="day_brch" list="branch-list" placeholder="午"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#faf8f5] border-l-4 border-[#b34b4b] rounded-xl p-5 mb-6">
+                <h3 class="text-xl text-[#7a5a44] mb-4 font-medium flex items-center gap-2"><i class="fas fa-clock"></i> 时柱</h3>
+                <div class="flex flex-wrap gap-6 items-end">
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">时干</label>
+                        <input type="text" id="hour_stem" list="stem-list" placeholder="庚"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                    <div class="flex flex-col min-w-[130px]">
+                        <label class="text-sm text-[#7a5a44] mb-1.5 font-medium tracking-wide">时支</label>
+                        <input type="text" id="hour_brch" list="branch-list" placeholder="申"
+                               class="px-3 py-2.5 border border-[#dcd3c9] rounded-xl text-base bg-white w-[130px] focus:outline-none focus:border-[#b34b4b] focus:ring-2 focus:ring-[rgba(179,75,75,0.1)] invalid:border-[#e0a1a1]">
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="button" class="bg-[#b34b4b] text-white border-none py-3.5 px-9 text-xl rounded-full cursor-pointer transition-all duration-200 shadow-[0_4px_10px_rgba(179,75,75,0.3)] inline-flex items-center gap-2 mt-2.5 hover:bg-[#8b3a3a] hover:-translate-y-0.5 disabled:bg-[#c0a8a0] disabled:shadow-none disabled:translate-y-0 disabled:cursor-not-allowed" id="submitBtn">
+                    <i class="fas fa-calculator"></i> 开始排盘
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 结果卡片 -->
+    <div class="bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.05)] p-7 mb-7 border border-[#e8ddd2]">
+        <h2 class="text-2xl text-[#5a3e2b] border-l-4 border-[#b34b4b] pl-4 mb-5 font-normal flex items-center gap-2"><i class="fas fa-scroll"></i> 排盘结果</h2>
+        <div id="resultDisplay" class="bg-[#faf8f5] rounded-2xl p-6 min-h-[200px] border border-[#e8ddd2]">
+            <div class="text-center text-[#a28e7a] p-8">
+                <i class="fas fa-hand-peace text-5xl opacity-50"></i>
+                <p class="mt-4">输入信息后点击开始排盘</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const ininumInput = document.getElementById('ininum');
+        const yearStem = document.getElementById('year_stem');
+        const yearBrch = document.getElementById('year_brch');
+        const monthStem = document.getElementById('month_stem');
+        const monthBrch = document.getElementById('month_brch');
+        const dayStem = document.getElementById('day_stem');
+        const dayBrch = document.getElementById('day_brch');
+        const hourStem = document.getElementById('hour_stem');
+        const hourBrch = document.getElementById('hour_brch');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultDiv = document.getElementById('resultDisplay');
+
+        ininumInput.addEventListener('input', function() {
+            this.setCustomValidity('');
+            if (this.value.length === 6 && !/^[6789]{6}$/.test(this.value)) {
+                this.setCustomValidity('只能包含6、7、8、9');
+            }
+        });
+
+        async function submitForm() {
+            const data = {
+                ininum: ininumInput.value.trim(),
+                year_stem: yearStem.value.trim() || null,
+                year_brch: yearBrch.value.trim() || null,
+                month_stem: monthStem.value.trim() || null,
+                month_brch: monthBrch.value.trim() || null,
+                day_stem: dayStem.value.trim() || null,
+                day_brch: dayBrch.value.trim() || null,
+                hour_stem: hourStem.value.trim() || null,
+                hour_brch: hourBrch.value.trim() || null
+            };
+
+            if (!/^[6789]{6}$/.test(data.ininum)) {
+                alert('六位数字必须由 6、7、8、9 组成！');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> 排盘中...';
+            resultDiv.innerHTML = '<div class="text-center text-[#b34b4b] text-xl p-8"><i class="fas fa-spinner fa-pulse fa-2x"></i><p class="mt-4">正在计算卦象，请稍候...</p></div>';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/liuyao', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = renderResult(result);
+                } else {
+                    const errorMsg = result.detail || '未知错误';
+                    resultDiv.innerHTML = `<div class="bg-[#ffe6e6] border border-[#ffb3b3] text-[#b33] p-5 rounded-xl text-center"><i class="fas fa-exclamation-triangle"></i> 错误：${errorMsg}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="bg-[#ffe6e6] border border-[#ffb3b3] text-[#b33] p-5 rounded-xl text-center"><i class="fas fa-plug"></i> 请求失败：${error.message}</div>`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-calculator"></i> 开始排盘';
+            }
+        }
+
+        submitBtn.addEventListener('click', submitForm);
+
+        function renderResult(data) {
+            let html = '';
+
+            html += `<div class="mb-5"><span class="bg-[#b34b4b] text-white px-4 py-1.5 rounded-full inline-block">⚡ 动爻：${data.mot_dist || '无'}</span></div>`;
+
+            if (data.hexa && data.hexa.length) {
+                html += '<h3 class="text-lg text-[#7a5a44] mb-2.5 font-medium flex items-center gap-2">📌 主变藏卦</h3><div class="flex gap-4 my-5 flex-wrap">';
+                data.hexa.forEach(g => {
+                    html += `<div class="flex-1 min-w-[150px] bg-[#f0e6db] p-4 text-center rounded-xl shadow-[0_2px_6px_rgba(0,0,0,0.05)]"><strong class="text-xl text-[#5a3e2b] block">${g.hexa_name || '?'}</strong><span class="text-sm text-[#7a5a44]">${g.palace || ''}宫</span></div>`;
+                });
+                html += '</div>';
+            }
+
+            if (data.line && data.line.length) {
+                html += '<h3 class="text-lg text-[#7a5a44] my-5 font-medium flex items-center gap-2">📊 爻详细信息</h3>';
+                html += '<div class="overflow-x-auto my-5"><table class="w-full border-collapse bg-white rounded-xl overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.03)]"><thead><tr class="bg-[#e0d6cc] text-[#3e2e22] font-medium">' +
+                    '<th class="p-3 whitespace-nowrap">爻位</th><th class="p-3">卦类</th><th class="p-3">阴阳</th><th class="p-3">动静</th><th class="p-3">六亲</th><th class="p-3">纳甲</th>' +
+                    '<th class="p-3">月令</th><th class="p-3">日辰</th><th class="p-3">太岁</th><th class="p-3">时辰</th><th class="p-3">旬空</th></tr></thead><tbody>';
+
+                data.line.forEach(l => {
+                    const moveClass = l.mot === '动' ? 'bg-[#fff3e6]' : '';
+                    const vacatClass = l.vacat ? 'text-[#a99e94] italic' : '';
+
+                    html += `<tr class="${moveClass} ${vacatClass} border border-[#e8ddd2]">`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${l.line_pos || ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${l.typ || ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${l.polar === 'yang' ? '阳' : (l.polar === 'yin' ? '阴' : l.polar)}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${l.mot || ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${l.relative || ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${l.assign_stem || ''}${l.assign_brch || ''}</td>`;
+
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${Array.isArray(l.relat_month) ? l.relat_month[0] || '' : ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${Array.isArray(l.relat_day) ? l.relat_day[0] || '' : ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${Array.isArray(l.relat_year) ? l.relat_year[0] || '' : ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${Array.isArray(l.relat_hour) ? l.relat_hour[0] || '' : ''}</td>`;
+                    html += `<td class="border border-[#e8ddd2] p-2.5 text-center">${l.vacat ? '空' : ''}</td>`;
+                    html += '</tr>';
+                });
+                html += '</tbody></table></div>';
+            }
+
+            if (data.plant && data.plant.length) {
+                html += '<h3 class="text-lg text-[#7a5a44] my-5 font-medium flex items-center gap-2">🌿 四柱</h3>';
+                html += '<div class="flex gap-3 flex-wrap mt-4">';
+                data.plant.forEach(p => {
+                    html += `<span class="bg-[#e8ddd2] px-4 py-2 rounded-full text-sm text-[#4a3a2e]"><strong>${p.unit || ''}</strong> ${p.pillar || ''} (${p.stem_phase || ''}${p.branch_phase || ''})</span>`;
+                });
+                html += '</div>';
+            }
+
+            if (!data.hexa && !data.line && !data.plant) {
+                html = '<div class="bg-[#ffe6e6] border border-[#ffb3b3] text-[#b33] p-5 rounded-xl text-center">返回数据为空，请检查后端</div>';
+            }
+
+            return html;
+        }
+    })();
+</script>
+</body>
+</html>
